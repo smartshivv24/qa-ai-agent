@@ -81,6 +81,24 @@ qa-ai-agent/
 
 The root-level JavaScript scripts are development experiments, separate from the web application's main entry point.
 
+### Optional: list Gemini models
+
+The model-discovery experiment `listmodels.js` requires a separate `GEMINI_API_KEY` environment variable. It is not needed for the Groq-powered web generator.
+
+Use a key from [Google AI Studio](https://aistudio.google.com/apikey). Set the variable in your local shell or a secret manager, then run:
+
+```bash
+node listmodels.js
+```
+
+Alternatively, on Node.js 22+, place the variable in a local `.env.local` file (ignored by Git) and load it at runtime:
+
+```bash
+node --env-file=.env.local listmodels.js
+```
+
+Keep the value private. Never put an actual key in a source file, commit, screenshot, or terminal-sharing session. See [Google's API key guidance](https://ai.google.dev/gemini-api/docs/api-key).
+
 ## Limitations and responsible use
 
 - Generated cases are suggestions and may be incomplete, inaccurate, or inconsistent. Review coverage, business rules, security impact and expected results before using them in a test plan.
